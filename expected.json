@@ -1,0 +1,37 @@
+[
+  {
+    "id": "first",
+    "status": "resolved",
+    "utc": "2025-11-02T07:30:00Z",
+    "citation": "foldcheck.cite.json",
+    "digest": "sha256-0b40088a33fb0cdee959258f8ad43307631fc612745c90c58144622a6722fbed"
+  },
+  {
+    "id": "second",
+    "status": "resolved",
+    "utc": "2025-11-02T08:30:00Z",
+    "citation": "foldcheck.cite.json",
+    "digest": "sha256-0b40088a33fb0cdee959258f8ad43307631fc612745c90c58144622a6722fbed"
+  },
+  {
+    "id": "unknown-fold",
+    "status": "ambiguous",
+    "utc": null,
+    "citation": "foldcheck.cite.json",
+    "digest": "sha256-0b40088a33fb0cdee959258f8ad43307631fc612745c90c58144622a6722fbed"
+  },
+  {
+    "id": "missing-hour",
+    "status": "gap",
+    "utc": null,
+    "citation": "gapcheck.cite.json",
+    "digest": "sha256-5712ccdbc99b7f7d3da7e3fd2bd7b344a670a94d7247e2800c91daae451f0aba"
+  },
+  {
+    "id": "bad-offset",
+    "status": "conflict",
+    "utc": null,
+    "citation": "offsetcheck.cite.json",
+    "digest": "sha256-15c0591cbb4fc40c36e6ce230b6b72a8198a2f433994d0d23c4a30a4ada7e17a"
+  }
+]

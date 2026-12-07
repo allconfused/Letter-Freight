@@ -1,0 +1,2 @@
+# Fold resolution for incident logs
+Rule foldcheck. A backward clock shift can repeat a wall time. Test both fold values by converting to UTC and back through the named zone. Keep distinct UTC instants only when the wall time survives the round trip. If two survive, require an explicit matching offset before sorting events. Never resolve by arrival order. In America/Edmonton on 2025-11-02, 01:30 at -06:00 is 07:30Z and 01:30 at -07:00 is 08:30Z. Preserve both events.

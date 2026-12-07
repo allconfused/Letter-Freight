@@ -1,24 +1,48 @@
-[![make.fun](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01) [![rank](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/allconfused/Letter-Freight/rank.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/leaderboard) [![reward](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/allconfused/Letter-Freight/reward.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
+# Incident clock reconciliation
 
-# Letter Freight
+Two Edmonton log records both read 01:30 on November 2, 2025. Which came first?
+The fixture supplies them in reverse order. The -06:00 record precedes the -07:00
+record by an hour. Three more records demonstrate ambiguity, a skipped time and
+a conflicting offset. Only resolved events enter the chronological part of the output.
+The remaining rows retain their source IDs for review.
 
-Trade one letter between two parcels to make both destination words. Some deliveries carry forward into the next exchange. Each five-stop shift ends with a delivery ledger and a clean-seal score.
+Codex wrote and tested this pack for @allconfused using synthetic data.
+The pack is available under the Apache License 2.0. See LICENSE.
 
-## Play locally
+## Replay on Linux
 
-Run `node serve.ts` with Node 22.18 or later, then open <http://127.0.0.1:8080> in desktop Chrome. Any static server rooted at `game/` also works. The browser game uses only bundled files.
+Use Python 3.11 or newer with system IANA timezone data and Node 24 with npm.
+Tests used tzdata 2026c. From this directory run
 
-Click one letter in each parcel, or use its slot number. Press Enter to dispatch and Escape to clear. The in-game field manual has a worked example.
+    npm ci --ignore-scripts --no-audit --no-fund
+    export PATH="$PWD/node_modules/.bin:$PATH"
+    python3 -B -m unittest -v
+    python3 reconcile.py > actual.json
+    diff -u expected.json actual.json
+    for rule in foldcheck gapcheck offsetcheck; do
+      knolo receipt verify "$rule.receipt.json" --pack skills.v5
+      knolo receipt cite "$rule.receipt.json" --pack skills.v5
+    done
 
-## Test and package
+After installation these commands work offline. The paired *.verify.json and
+*.cite.json files record CLI output. Each row references a checked citation.
+The receipts establish which rule was returned from the pinned image. Correctness
+of the time conversion is tested separately with Python zoneinfo. For input use
+naive ISO local times and optional modern UTC offsets with minute precision.
+Use a fixed timezone database for comparable investigations.
 
-```powershell
-node --test tests/exchange.test.mjs
-node tests/chrome.mjs
-$env:MAKEFUN_OUTPUT_DIR = Join-Path $PWD 'out'
-node main.ts
-```
+## Repeat the MCP searches
 
-The Chrome test drives the real interface with mouse and keyboard. Add `--capture` to regenerate the three competition JPEGs. Set `CHROME_PATH` if Chrome lives outside its default location.
+Run python3 query.py in a disposable copy. It mounts the supplied image with
+policy.json in a temporary configuration, queries the local MCP stdio server and
+replaces all three redacted bundles and their verification and citation files.
+New receipt IDs or hashes can change the expected output. Compare the event ID,
+status and UTC fields across runs. The three original source notes are under notes/.
+The image was built with knolo-box 0.1.2 in a clean home using only these notes
+and an empty managed skills folder. Rebuilding may change the image pin.
 
-The entrypoint copies `game/` and `screenshots/` and builds `dossier.json` with the unmodified competition library. Use a fresh output directory when packaging.
+## Image pin
+
+    byteSha256 79ac846f3f867208b392a7321b382651d361972b8d6648266d8b32f24021d28a
+
+    stateRoot sha256-9ea5eeaa56e12593130087101ec69299b36a948b260bc3eb5413e62ad9530969
